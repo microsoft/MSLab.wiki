@@ -12,3 +12,5 @@
 
 *  If you don’t like the lab, just right click Cleanup.ps1 and run with PowerShell – it will remove all VMs and vSwitches with lab prefix… Modify Variables.ps1 and you are ready to deploy different lab using  3_Deploy.ps1 
 
+# Different configurations
+With this lab you can create different configurations - such as S2D Clusters with many nodes, or just PowerShell DSC lab. Open Variables.ps1 to see all possible examples.
