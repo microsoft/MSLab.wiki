@@ -1,1 +1,16 @@
-Lorem ipsum...
+**Q:** can I hydrate this lab on Windows 8.1 or Windows Server 2012?
+
+**A:** nope, You need to use Win 10 or Windows Server 2016 as script uses new technologies such as PowerShell Direct (PS remoting into VM
+
+***
+
+**Q:** It takes too long to hydrate parent images. Can I speed it?
+
+**A:** Yep, disable defender. Windows 10 introduces new security measures, but it also affect those scripts. 
+
+***
+
+**Q:** Is there any special HW Requirement?
+
+**A:** No, but SSD is strongly recommended. Depending on the size of the lab, you need memory. Nano server after boot consumes ~250MB Memory, DC ~2G. If Nano Server hosts S2D storage, it grows to ~700-800MB. If you want Nested Virtualization, each VM then needs at least 4GB Memory.
+
