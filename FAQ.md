@@ -14,3 +14,7 @@
 
 **A:** No, but SSD is strongly recommended. Depending on the size of the lab, you need memory. Nano server after boot consumes ~250MB Memory, DC ~2G. If Nano Server hosts S2D storage, it grows to ~700-800MB. If you want Nested Virtualization, each VM then needs at least 4GB Memory.
 
+***
+
+**Q:** Can I use this to deploy production workloads?
+**A:** No, the purpose of this solution is to run labs on your laptop or some server. It's definitely not for any production workloads. Just for tests and simulations. 
