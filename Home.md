@@ -4,7 +4,8 @@
 
 2. Right-click 1_Prereq.ps1 and run with PowerShell. Script will prepare folders and download DSC modules necessary for DC hydration.
 
-**Tip: ** You can copy iso file into OS folder and next script will not prompt you for OS media. You can copy tools into ToolsVHD folder and it will be added into tools.vhdx during next step. 
+**Tip** 
+You can copy iso file into OS folder and next script will not prompt you for OS media. You can copy tools into ToolsVHD folder and it will be added into tools.vhdx during next step. 
 
 3. After script finishes, right click 2_CreateParentDisks.ps1 and run with PowerShell. It will take ~20 minutes  to finish (at least it takes 20 minutes on my ultrabook with fast SSD and defender disabled) as DC is installed in the background. 
 
