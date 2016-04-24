@@ -1,6 +1,6 @@
 **Q:** can I hydrate this lab on Windows 8.1 or Windows Server 2012?
 
-**A:** nope, You need to use Win 10 or Windows Server 2016 as script uses new technologies such as PowerShell Direct (PS remoting into VM
+**A:** nope, You need to use Win 10 or Windows Server 2016 as script uses new technologies such as PowerShell Direct (PS remoting into VM from Host)
 
 ***
 
