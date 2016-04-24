@@ -15,7 +15,7 @@
 *  If you don’t like the lab, just right click Cleanup.ps1 and run with PowerShell – it will remove all VMs and vSwitches with lab prefix… Modify Variables.ps1 and you are ready to deploy different lab using  3_Deploy.ps1 
 
 #Howto in detail
-## 1. Customize variables.ps1 (optional)
+## 0. Customize variables.ps1 (optional)
 * Open Variables.ps1 in PowerShell ISE
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Variables01.png)
 * $LabConfig variable needs to be edited before 2_CreateParentDisks.ps1. $LabVMs variable is used during 3_Deploy.ps1 and the password needs to remain same (as its used to connect to DC during hydration)
@@ -30,11 +30,14 @@ Sample variables.ps1 to create 4 node S2D with nanoservers. You can find more ex
 `1..4 | % {"Direct$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'S2D'       ; ParentVHD = 'Win2016NanoHV_G2.vhdx'   ; SSDNumber = 4; SSDSize=800GB ; HDDNumber = 12 ; HDDSize= 4TB ; MemoryStartupBytes= 512MB } }`
 
 ***
-## 2. Run 1_Prereq.ps1
+## 1. Run 1_Prereq.ps1
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq01.png)
 Script connects to internet, downloads DSC Modules and add them into PowerShell on local machine. It also downloads convertwindowsimage.ps1 from GitHub and also DiskSpd as sample application that will be added to tools disk durin 2_CreateParentDisks. Script also creates folders where you can put your ISO or ISO content + packages folder where you can add MSU/CAB packages (RSAT for client or Hotfixes for both Client and Server)
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq02.png)
+Folders created during 1_Prereq.ps1
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq03.png)
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq04.png)
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq05.png)
+You can add tools into ToolsVHD. 2_CreateParentDisks script will create Tools.vhdx that will be mounted to DC and to VMs, if you configure so.
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq06.png)
+## 2. Run 2_CreateParentDisks.ps1
