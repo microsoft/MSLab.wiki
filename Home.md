@@ -14,12 +14,27 @@
 
 *  If you don’t like the lab, just right click Cleanup.ps1 and run with PowerShell – it will remove all VMs and vSwitches with lab prefix… Modify Variables.ps1 and you are ready to deploy different lab using  3_Deploy.ps1 
 
-# Different configurations
-With this lab you can create different configurations - such as S2D Clusters with many nodes, or just PowerShell DSC lab. Open Variables.ps1 to see all possible examples.
-
 #Howto in detail
 ## 1. Customize variables.ps1 (optional)
 * Open Variables.ps1 in PowerShell ISE
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Variables01.png)
-* LabConfig variable needs to be edited before 2_CreateParentDisks.ps1. LABVMs variable are used during 3_Deploy.ps1
+* $LabConfig variable needs to be edited before 2_CreateParentDisks.ps1. $LabVMs variable is used during 3_Deploy.ps1 and the password needs to remain same (as its used to connect to DC during hydration)
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Variables02.png)
+
+***
+Sample variables.ps1 to create 4 node S2D with nanoservers. You can find more examples and syntax in variables.ps1
+
+`$LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'MyLab-'; SecureBoot='On'; CreateClientParent='No';DCEdition='ServerDataCenter';ClientEdition='Enterprise'}`
+`$NetworkConfig=@{SwitchName = 'LabSwitch' ; StorageNet1='172.16.1.'; StorageNet2='172.16.2.'}`
+`$LAbVMs = @()`
+`1..4 | % {"Direct$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'S2D'       ; ParentVHD = 'Win2016NanoHV_G2.vhdx'   ; SSDNumber = 4; SSDSize=800GB ; HDDNumber = 12 ; HDDSize= 4TB ; MemoryStartupBytes= 512MB } }`
+
+***
+## 2. Run 1_Prereq.ps1
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq01.png)
+Script connects to internet, downloads DSC Modules and add them into PowerShell on local machine. It also downloads convertwindowsimage.ps1 from GitHub and also DiskSpd as sample application that will be added to tools disk durin 2_CreateParentDisks. Script also creates folders where you can put your ISO or ISO content + packages folder where you can add MSU/CAB packages (RSAT for client or Hotfixes for both Client and Server)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq02.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq03.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq04.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq05.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq06.png)
