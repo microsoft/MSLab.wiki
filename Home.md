@@ -53,6 +53,7 @@ If OSServer/OSClient does not contain Windows Server .iso or its content, it wil
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Deploy02.png)
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Deploy03.png)
 ## 4. Run Cleanup.ps1
-This will remove all VMs and VMswitch so you will be able to run 3_Deploy.ps1 again.
+This will remove all VMs and VMswitch with Prefix configured in Variables.ps1, so you will be able to run 3_Deploy.ps1 again.
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Cleanup01.png)
+You can safely ignore warnings and error. It just cleans all VMs and tries to unmount VHD from mountdir in case you interrupted hydration in middle of VHD servicing
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Cleanup02.png)
