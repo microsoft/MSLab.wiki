@@ -1,6 +1,6 @@
 # Howto
 
-*  Download scripts and unpack it into empty folder
+*   [Download](https://github.com/Microsoft/ws2016lab/blob/master/scripts.zip?raw=true) scripts and unpack it into empty folder
 
 *  Right-click 1_Prereq.ps1 and run with PowerShell. Script will prepare folders and download DSC modules necessary for DC hydration.
 
@@ -41,3 +41,15 @@ Folders created during 1_Prereq.ps1
 You can add tools into ToolsVHD. 2_CreateParentDisks script will create Tools.vhdx that will be mounted to DC and to VMs, if you configure so.
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq06.png)
 ## 2. Run 2_CreateParentDisks.ps1
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/CreateParentDisks01.png)
+If OSServer/OSClient does not contain Windows Server .iso or its content, it will prompt you to specify .iso location.
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/CreateParentDisks02.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/CreateParentDisks03.png)
+## 3. Run 3_Deploy.ps1
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Deploy01.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Deploy02.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Deploy03.png)
+## 4. Run Cleanup.ps1
+This will remove all VMs and VMswitch so you will be able to run 3_Deploy.ps1 again.
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Cleanup01.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Cleanup02.png)
