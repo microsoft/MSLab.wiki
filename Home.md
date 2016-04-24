@@ -20,6 +20,6 @@ With this lab you can create different configurations - such as S2D Clusters wit
 #Howto in detail
 ## 1. Customize variables.ps1 (optional)
 * Open Variables.ps1 in PowerShell ISE
-![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Snip04.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/variables01.png)
 * LabConfig variable needs to be edited before 2_CreateParentDisks.ps1. LABVMs variable are used during 3_Deploy.ps1
-![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Snip05.png)
+![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/variables02.png)
