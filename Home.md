@@ -36,7 +36,7 @@ $LAbVMs = @()
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq01.png)
 Script connects to internet, downloads DSC Modules and add them into PowerShell on local machine. It also downloads convertwindowsimage.ps1 from GitHub and also DiskSpd as sample application that will be added to tools disk durin 2_CreateParentDisks. Script also creates folders where you can put your ISO or ISO content + packages folder where you can add MSU/CAB packages (RSAT for client or Hotfixes for both Client and Server)
 
-If you want to run this on server without internet connection, copy 1_prere1.ps1 to some other machine that has internet connection, run it and copy generated folders back. Then run 1_prere1.ps1 again just to verify if DSC modules are imported correctly.
+If you want to run this on server without internet connection, copy 1_prereq.ps1 to some other machine that has internet connection, run it and copy generated folders back. Then run 1_prere1.ps1 again just to verify if DSC modules are imported correctly.
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq02.png)
 Folders created during 1_Prereq.ps1
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Prereq03.png)
