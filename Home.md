@@ -22,7 +22,7 @@
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Variables02.png)
 
 ***
-Sample variables.ps1 to create 4 node S2D with nanoservers. You can find more examples and syntax in variables.ps1
+Sample variables.ps1 to create 4 node S2D with nanoservers. You can find more examples and syntax inside variables.ps1 or [here](https://github.com/Microsoft/ws2016lab/wiki/variables.ps1-examples)
 
 ``` PowerShell 
 $LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'MyLab-'; SecureBoot='On'; CreateClientParent='No';DCEdition='ServerDataCenter';ClientEdition='Enterprise'}
