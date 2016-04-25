@@ -18,19 +18,18 @@
 ## 0. Customize variables.ps1 (optional)
 * Open Variables.ps1 in PowerShell ISE
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Variables01.png)
-* $LabConfig variable needs to be edited before 2_CreateParentDisks.ps1. $LabVMs variable is used during 3_Deploy.ps1 and the password needs to remain same (as its used to connect to DC during hydration)
+* $LabConfig variable needs to be edited before 2_CreateParentDisks.ps1. $LabVMs variable is used during 3_Deploy.ps1 and the $LabConfig.AdminPassword needs to remain same (as its used to connect to DC during hydration)
 ![](https://github.com/Microsoft/ws2016lab/blob/master/Docs/Screenshots/Variables02.png)
 
 ***
 Sample variables.ps1 to create 4 node S2D with nanoservers. You can find more examples and syntax in variables.ps1
 
-`$LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'MyLab-'; SecureBoot='On'; CreateClientParent='No';DCEdition='ServerDataCenter';ClientEdition='Enterprise'}`
-
-`$NetworkConfig=@{SwitchName = 'LabSwitch' ; StorageNet1='172.16.1.'; StorageNet2='172.16.2.'}`
-
-`$LAbVMs = @()`
-
-`1..4 | % {"Direct$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'S2D'       ; ParentVHD = 'Win2016NanoHV_G2.vhdx'   ; SSDNumber = 4; SSDSize=800GB ; HDDNumber = 12 ; HDDSize= 4TB ; MemoryStartupBytes= 512MB } }`
+``` PowerShell 
+$LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'MyLab-'; SecureBoot='On'; CreateClientParent='No';DCEdition='ServerDataCenter';ClientEdition='Enterprise'}
+$NetworkConfig=@{SwitchName = 'LabSwitch' ; StorageNet1='172.16.1.'; StorageNet2='172.16.2.'}
+$LAbVMs = @()
+1..4 | % {"Direct$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'S2D'       ; ParentVHD = 'Win2016NanoHV_G2.vhdx'   ; SSDNumber = 4; SSDSize=800GB ; HDDNumber = 12 ; HDDSize= 4TB ; MemoryStartupBytes= 512MB } }
+```
 
 ***
 ## 1. Run 1_Prereq.ps1
