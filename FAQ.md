@@ -22,5 +22,6 @@
 
 *** 
 
-**Q** Can I hydrate Windows Server 2012r2?
-**A** Sure! Use convert-windowsimage tool to create UEFI VHD, add it to parentdisks folder and use the name in configuration. 3_Deploy just creates diff disk and injects answer file with djoin blob.  
+**Q:** Can I hydrate Windows Server 2012r2?
+
+**A:** Sure! Use convert-windowsimage tool to create UEFI VHD, add it to parentdisks folder and use the name in configuration. 3_Deploy just creates diff disk and injects answer file with djoin blob.  
