@@ -19,3 +19,8 @@
 **Q:** Can I use this to deploy production workloads?
 
 **A:** No, the purpose of this solution is to run labs on your laptop or some server. It's definitely not for any production workloads. Just for tests and simulations. 
+
+*** 
+
+**Q** Can I hydrate Windows Server 2012r2?
+**A** Sure! Use convert-windowsimage tool to create UEFI VHD, add it to parentdisks folder and use the name in configuration. 3_Deploy just creates diff disk and injects answer file with djoin blob.  
