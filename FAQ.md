@@ -24,4 +24,4 @@
 
 **Q:** Can I hydrate Windows Server 2012r2?
 
-**A:** Sure! Use [Convert-WindowsImage tool](https://github.com/Microsoft/Virtualization-Documentation/tree/master/hyperv-tools/Convert-WindowsImage) to create GPT VHD, add it to parentdisks folder and use the name in configuration. 3_Deploy just creates diff disk and injects answer file with djoin blob.  
+**A:** Sure!  Use [Convert-WindowsImage tool](https://github.com/Microsoft/Virtualization-Documentation/tree/master/hyperv-tools/Convert-WindowsImage) to create GPT VHD, add it to parentdisks folder and use the name in configuration. 3_Deploy just creates diff disk. Unfortunately it will not be domain joined as Win2012R2 doesn't accept djoin blob from answer file
