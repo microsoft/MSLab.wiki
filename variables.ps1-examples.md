@@ -17,7 +17,7 @@ $LAbVMs = @(
     #Shared Storage Spaces scenario 
     @{ VMName = 'Shared1'  ; Configuration = 'Shared'   ; ParentVHD = 'Win2016Core_G2.vhdx'   ; SSDNumber = 6; SSDSize=800GB ; HDDNumber = 8  ; HDDSize= 1TB ; MemoryStartupBytes= 512MB ; VMSet= 'SharedLab1' ; StorageNetwork = 'Yes'},
     @{ VMName = 'Shared2'  ; Configuration = 'Shared'   ; ParentVHD = 'Win2016Core_G2.vhdx'   ; SSDNumber = 6; SSDSize=800GB ; HDDNumber = 8  ; HDDSize= 1TB ; MemoryStartupBytes= 512MB ; VMSet= 'SharedLab1' ; StorageNetwork = 'Yes'},
-    @{ VMName = 'Shared3'  ; Configuration = 'Shared'   ; ParentVHD = Win2016Core_G2.vhdx'   ; SSDNumber = 6; SSDSize=800GB ; HDDNumber = 8  ; HDDSize= 1TB ; MemoryStartupBytes= 512MB ; VMSet= 'SharedLab1' ; StorageNetwork = 'Yes'},
+    @{ VMName = 'Shared3'  ; Configuration = 'Shared'   ; ParentVHD = 'Win2016Core_G2.vhdx'   ; SSDNumber = 6; SSDSize=800GB ; HDDNumber = 8  ; HDDSize= 1TB ; MemoryStartupBytes= 512MB ; VMSet= 'SharedLab1' ; StorageNetwork = 'Yes'},
     @{ VMName = 'Shared4'  ; Configuration = 'Shared'   ; ParentVHD = 'Win2016Core_G2.vhdx'   ; SSDNumber = 6; SSDSize=800GB ; HDDNumber = 8  ; HDDSize= 1TB ; MemoryStartupBytes= 512MB ; VMSet= 'SharedLab1' ; StorageNetwork = 'Yes'},
   
     #Shared Storage for Storage Replica
