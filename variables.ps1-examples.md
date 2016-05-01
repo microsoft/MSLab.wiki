@@ -161,4 +161,39 @@ $LAbVMs += @{ VMName = 'Server01' ; Configuration = 'Simple'   ; ParentVHD = 'Wi
 3..4 | % {"Client$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'Simple'   ; ParentVHD = 'Win10_G2.vhdx'    ; MemoryStartupBytes= 1024MB ; AddToolsVHD='Yes' ; SkipDjoin='Yes'} }
 ````
 
+#Lab with different OS versions
+* you need to provide your VHD for win 2012 R2
+
+````PowerShell
+#example for creating different images with additional package
+
+#load convert-windowsimage tool to memory (see the dot in front of command? :)
+. .\Tools\convert-windowsimage.ps1
+
+#win 2012r2
+Convert-WindowsImage -SourcePath q:\sources\install.wim -DiskLayout UEFI -VHDPath .\ParentDisks\win2012r2_G2.vhdx `
+-Edition datacenter -SizeBytes 40GB -Package D:\w2012r2Packages\AMD64-all-windows8.1-kb3013769-x64_333fd115b90e8ad6d8111723ac03aebd8a9d91fb.msu
+
+#win 2012r2 core
+Convert-WindowsImage -SourcePath q:\sources\install.wim -DiskLayout UEFI -VHDPath .\ParentDisks\win2012r2Core_G2.vhdx `
+-Edition datacentercore -SizeBytes 40GB -Package D:\w2012r2Packages\AMD64-all-windows8.1-kb3013769-x64_333fd115b90e8ad6d8111723ac03aebd8a9d91fb.msu
+
+#win 2016
+Convert-WindowsImage -SourcePath j:\sources\install.wim -DiskLayout UEFI -VHDPath .\ParentDisks\win2016_G2.vhdx `
+-Edition datacenter -SizeBytes 40GB -Package 'D:\Test\OSServer\Packages\Cumulative Update for Windows Server 2016 Technical Preview 5 (KB3157663)\AMD64-all-windows10.0-kb3157663-x64_5edf9e023862fd406f214e4081d5f6ee88e2923f.msu'
+
+````
+
+````PowerShell
+$LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'Test-'; SecureBoot='On'; CreateClientParent='No';DCEdition='ServerDataCenter';ClientEdition='Enterprise'}
+
+$NetworkConfig=@{SwitchName = 'LabSwitch' ; StorageNet1='172.16.1.'; StorageNet2='172.16.2.'}
+
+$LAbVMs = @()
+$LAbVMs += @{ VMName = 'Win2016'      ; Configuration = 'Simple'   ; ParentVHD = 'Win2016_G2'          ; MemoryStartupBytes= 512MB ; SkipDjoin='Yes' }
+$LAbVMs += @{ VMName = 'Win2016_Core' ; Configuration = 'Simple'   ; ParentVHD = 'Win2016Core_G2'      ; MemoryStartupBytes= 512MB }
+$LAbVMs += @{ VMName = 'Win2016_Nano' ; Configuration = 'Simple'   ; ParentVHD = 'Win2016Nano_G2'      ; MemoryStartupBytes= 128MB }
+$LAbVMs += @{ VMName = 'Win2012'      ; Configuration = 'Simple'   ; ParentVHD = 'Win2012r2_G2'        ; MemoryStartupBytes= 512MB ; Win2012Djoin='Yes' }
+$LAbVMs += @{ VMName = 'Win2012_Core' ; Configuration = 'Simple'   ; ParentVHD = 'Win2012r2Core_G2'    ; MemoryStartupBytes= 512MB ; Win2012Djoin='Yes' }
+````
 
