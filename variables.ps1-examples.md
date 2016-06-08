@@ -203,7 +203,7 @@ $LAbVMs += @{ VMName = 'Win2012_Core' ; Configuration = 'Simple'   ; ParentVHD =
 $LAbVMs += @{ VMName = 'Win10'        ; Configuration = 'Simple'   ; ParentVHD = 'Win10_G2.vhdx'            ; MemoryStartupBytes= 1GB }
 ````
 
-#Lab with 8 node 2012R2 server
+#Lab with 8 node Windows 2012R2 Hyper-V Cluster
 * you need to provide your VHD for win 2012 R2
 
 ````PowerShell
