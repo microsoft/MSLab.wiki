@@ -83,7 +83,7 @@ $LAbVMs += @{ VMName = 'Management' ; Configuration = 'Simple'   ; ParentVHD = '
 ````
 
 #HyperConverged Storage Spaces Direct with Nano Servers and DSC
-* all VMs share same GUID, so you can target configuration to all
+* Different configs for different set of machines
 * DC is http pull server
 * VMs are configured to use DC as pull server 
 
@@ -93,7 +93,8 @@ $LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'S2DLabD
 $NetworkConfig=@{SwitchName = 'LabSwitch' ; StorageNet1='172.16.1.'; StorageNet2='172.16.2.'}
 
 $LAbVMs = @()
-1..4 | % {"S2D$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'S2D'       ; ParentVHD = 'Win2016NanoHV_G2.vhdx'   ; SSDNumber = 4; SSDSize=800GB ; HDDNumber = 12 ; HDDSize= 4TB ; MemoryStartupBytes= 512MB; DSCMode='Pull'; GUID= 'bcb6821b-dbfa-47a7-8c4d-923aaceb7479' } }
+1..6 | % {"DSC$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'Simple'   ; ParentVHD = 'Win2016Nano_G2.vhdx'    ; MemoryStartupBytes= 512MB ; DSCMode='Pull'; Config=@('Config1','Config2')} }
+7..12| % {"DSC$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'Simple'   ; ParentVHD = 'Win2016Nano_G2.vhdx'    ; MemoryStartupBytes= 512MB ; DSCMode='Pull'; Config='Config3'} }
 ````
 #Hyperconverged S2D with nano and nested virtualization 
 * see https://msdn.microsoft.com/en-us/virtualization/hyperv_on_windows/user_guide/nesting for more info about nesting
