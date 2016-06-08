@@ -203,3 +203,16 @@ $LAbVMs += @{ VMName = 'Win2012_Core' ; Configuration = 'Simple'   ; ParentVHD =
 $LAbVMs += @{ VMName = 'Win10'        ; Configuration = 'Simple'   ; ParentVHD = 'Win10_G2.vhdx'            ; MemoryStartupBytes= 1GB }
 ````
 
+#Lab with 8 node 2012R2 server
+* you need to provide your VHD for win 2012 R2
+
+````PowerShell
+$LabConfig=@{AdminPassword='LS1setup!'; DomainAdminName='Ned'; Prefix = 'win2012R2lab-'; SecureBoot='ON'; CreateClientParent='Yes';DCEdition='ServerDataCenter';ClientEdition='Enterprise'}
+
+$NetworkConfig=@{SwitchName = 'LabSwitch' ; StorageNet1='172.16.1.'; StorageNet2='172.16.2.'}
+
+$LAbVMs = @()
+$LAbVMs += @{ VMName = 'Management'        ; Configuration = 'Simple'   ; ParentVHD = 'Win10_G2.vhdx'            ; MemoryStartupBytes= 1GB }
+1..8 | % {"Node$_"}  | % { $LAbVMs += @{ VMName = $_ ; Configuration = 'Shared'   ; ParentVHD = 'win2012r2Core_G2.vhdx'   ; SSDNumber = 1; SSDSize=1GB ; HDDNumber = 8  ; HDDSize= 4TB ; MemoryStartupBytes= 512MB ; VMSet= 'SharedLab1' ;Win2012Djoin='Yes' } }
+
+````
