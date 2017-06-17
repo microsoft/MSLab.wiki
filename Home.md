@@ -1,4 +1,4 @@
-#bit outdated. Feel free to edit
+# bit outdated. Feel free to edit
 
 # Howto
 
