@@ -1,3 +1,5 @@
+#bit outdated. Feel free to edit
+
 # Howto
 
 *   [Download](https://github.com/Microsoft/ws2016lab/blob/master/scripts.zip?raw=true) scripts and unpack it into empty folder
